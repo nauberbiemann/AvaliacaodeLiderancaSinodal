@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Liderança PASCOM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #008ac4; /* Blue Pascom */
+            --primary-dark: #006b99;
+            --primary-light: #33a1d0;
+            --secondary: #ffffff;
+            --background: #f4f6f8;
+            --surface: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --accent: #FFC107;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 1rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 50%);
+            animation: rotate 30s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        header .content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .container {
+            flex: 1;
+            width: 100%;
+            max-width: 800px;
+            margin: -3rem auto 3rem;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Intro Screen */
+        .intro-screen {
+            text-align: center;
+        }
+        
+        .intro-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-screen h2 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .intro-screen p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+        
+        .instructions {
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .instructions ul {
+            list-style: none;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .note-badge {
+            background: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 800;
+            color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(0, 138, 196, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 138, 196, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Quiz Screen */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .question-counter {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(0, 138, 196, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(0, 138, 196, 0.2);
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            line-height: 1.4;
+            color: var(--text-dark);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background: var(--background);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1.5rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .option-btn:hover {
+            background: white;
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .option-btn.selected {
+            background: rgba(0, 138, 196, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 138, 196, 0.2);
+        }
+        
+        .option-btn.selected .option-value {
+            color: var(--primary);
+        }
+
+        .option-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .option-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .option-btn.selected .option-label {
+            color: var(--primary-dark);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid #ddd;
+            box-shadow: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background: #f5f5f5;
+            color: var(--text-dark);
+            border-color: #ccc;
+        }
+        
+        .btn-next {
+            width: auto;
+            min-width: 160px;
+            padding: 1rem 2.5rem;
+        }
+
+        /* Result Screen */
+        .result-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 12px 30px rgba(0, 138, 196, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px dashed rgba(0, 138, 196, 0.3);
+            border-radius: 50%;
+            animation: rotate 15s linear infinite;
+            z-index: -1;
+        }
+
+        .score-circle .points {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle .label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .result-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            background: rgba(255, 193, 7, 0.2);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .result-details {
+            background: var(--background);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2.5rem;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .result-details h3 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .result-details ul {
+            list-style-type: none;
+        }
+
+        .result-details li {
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .result-details li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            background: rgba(0, 138, 196, 0.1);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+        
+        .result-details li.challenge::before {
+            content: '\f0a4';
+            color: #f39c12;
+            background: rgba(243, 156, 18, 0.1);
+        }
+
+        .didactic-scale {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .didactic-scale h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.8rem;
+        }
+
+        .scale-item {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: var(--background);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .scale-item.active {
+            background: rgba(0, 138, 196, 0.08);
+            border-left-color: var(--primary);
+        }
+
+        .scale-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .scale-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .scale-header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .scale-range {
+            background: #555;
+            color: white;
+            font-weight: 800;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            min-width: 90px;
+            text-align: center;
+            margin-right: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .scale-item.active .scale-range {
+            background: var(--primary);
+        }
+
+        .scale-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+        
+        .scale-item.active .scale-name {
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .expand-icon {
+            color: var(--text-light);
+            transition: transform 0.3s ease;
+        }
+
+        .scale-item.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .scale-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .scale-item.expanded .scale-details {
+            max-height: 300px;
+            margin-top: 1rem;
+            opacity: 1;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1rem;
+        }
+
+        .scale-details ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .scale-details li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .scale-details li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        .scale-details p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: rgba(255, 193, 7, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .scale-header-left {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        .reflection-box {
+            border: 2px dashed #ccc;
+            padding: 2rem;
+            border-radius: 16px;
+            background: white;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .reflection-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .reflection-box p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .reflection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .reflection-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--background);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .reflection-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .reflection-item span {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .final-quote {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 138, 196, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+        
+        .final-quote i {
+            position: absolute;
+            font-size: 6rem;
+            color: rgba(255,255,255,0.1);
+            top: -10px;
+            left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .option-btn {
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 1rem 1.5rem;
+                gap: 1.5rem;
+            }
+            .option-value {
+                width: 30px;
+                text-align: center;
+            }
+            .option-label {
+                font-size: 1rem;
+            }
+            .navigation {
+                flex-direction: column-reverse;
+                gap: 1rem;
+            }
+            .btn-outline, .btn-next {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-bg"></div>
+        <div class="content">
+            <div class="logo-icon">
+                <i class="fa-solid fa-cross"></i>
+            </div>
+            <h1>Avaliação de Liderança Sinodal</h1>
+            <p>Descubra que tipo de líder você é na PASCOM</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- INTRO SCREEN -->
+        <div id="intro-screen" class="card fade-in">
+            <div class="intro-screen">
+                <div class="intro-icon">
+                    <i class="fa-solid fa-users-rays"></i>
+                </div>
+                <h2>Bem-vindo ao Quiz da PASCOM</h2>
+                <p>Este questionário foi desenvolvido para ajudar você a refletir sobre sua forma de liderar e se relacionar na Pastoral da Comunicação.</p>
+                
+                <div class="instructions">
+                    <h3><i class="fa-solid fa-clipboard-list"></i> Como responder:</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">Para cada frase, dê uma nota de 1 a 5, sendo:</p>
+                    <ul>
+                        <li><span class="note-badge">1</span> Nunca</li>
+                        <li><span class="note-badge">2</span> Raramente</li>
+                        <li><span class="note-badge">3</span> Às vezes</li>
+                        <li><span class="note-badge">4</span> Frequentemente</li>
+                        <li><span class="note-badge">5</span> Sempre</li>
+                    </ul>
+                </div>
+                
+                <button class="btn" onclick="startQuiz()">
+                    Iniciar Avaliação <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="quiz-header">
+                <span class="question-counter" id="question-counter">Pergunta 1 de 20</span>
+                <span class="section-badge" id="section-badge">Presença e Escuta</span>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div id="question-container" class="fade-in">
+                <h3 class="question-text" id="question-text">Eu escuto as pessoas até o fim antes de responder.</h3>
+                
+                <div class="options-grid">
+                    <div class="option-btn" onclick="selectOption(1, this)">
+                        <span class="option-value">1</span>
+                        <span class="option-label">Nunca</span>
+                    </div>
+                    <div class="option-btn" onclick="selectOption(2, this)">
+                        <span class="option-value">2</span>
+                        <span class="option-label">Raramente</span>
+                    </div>
+                    <div class="option-btn" onclick="selectOption(3, this)">
+                        <span class="option-value">3</span>
+                        <span class="option-label">Às vezes</span>
+                    </div>
+                    <div class="option-btn" onclick="selectOption(4, this)">
+                        <span class="option-value">4</span>
+                        <span class="option-label">Frequentemente</span>
+                    </div>
+                    <div class="option-btn" onclick="selectOption(5, this)">
+                        <span class="option-value">5</span>
+                        <span class="option-label">Sempre</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn-outline" id="prev-btn" onclick="prevQuestion()" style="visibility: hidden;">
+                    <i class="fa-solid fa-arrow-left"></i> Anterior
+                </button>
+                <button class="btn btn-next" id="next-btn" onclick="nextQuestion()" disabled>
+                    Próxima <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="card hidden">
+            <div class="result-header">
+                <div class="score-circle">
+                    <span class="points" id="score-points">0</span>
+                    <span class="label">Pontos</span>
+                </div>
+                <h2 class="result-title" id="result-title">LÍDER SINODAL INSPIRADOR</h2>
+                <div class="result-subtitle" id="result-subtitle">"Você lidera gerando comunhão."</div>
+            </div>
+
+            <div class="result-details" id="result-details">
+                <h3>Você demonstra:</h3>
+                <ul id="result-traits">
+                    <li>empatia</li>
+                    <li>espírito missionário</li>
+                    <li>capacidade de unir pessoas</li>
+                    <li>liderança servidora</li>
+                </ul>
+            </div>
+
+            <div class="didactic-scale">
+                <h3><i class="fa-solid fa-list-ul"></i> Escala de Resultados (Fim Didático)</h3>
+                
+                <div class="scale-item" id="scale-inspirador" onclick="toggleScale(this)">
+                    <div class="scale-header">
+                        <div class="scale-header-left">
+                            <span class="scale-range">80 - 100</span>
+                            <span class="scale-name">🌟 LÍDER SINODAL INSPIRADOR</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="scale-details">
+                        <ul>
+                            <li>Empatia</li>
+                            <li>Espírito missionário</li>
+                            <li>Capacidade de unir pessoas</li>
+                            <li>Liderança servidora</li>
+                        </ul>
+                        <p>“Você lidera gerando comunhão.”</p>
+                    </div>
+                </div>
+                
+                <div class="scale-item" id="scale-desenvolvimento" onclick="toggleScale(this)">
+                    <div class="scale-header">
+                        <div class="scale-header-left">
+                            <span class="scale-range">60 - 79</span>
+                            <span class="scale-name">🌱 LÍDER EM DESENVOLVIMENTO</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="scale-details">
+                        <ul>
+                            <li>Escuta</li>
+                            <li>Partilha</li>
+                            <li>Participação</li>
+                        </ul>
+                        <p>“Seu potencial cresce quando você aprende a caminhar mais com os outros.”</p>
+                    </div>
+                </div>
+                
+                <div class="scale-item" id="scale-operacional" onclick="toggleScale(this)">
+                    <div class="scale-header">
+                        <div class="scale-header-left">
+                            <span class="scale-range">40 - 59</span>
+                            <span class="scale-name">⚠️ LÍDER MAIS OPERACIONAL QUE RELACIONAL</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="scale-details">
+                        <ul>
+                            <li>Executa muito, mas escuta pouco</li>
+                            <li>Faz bastante sozinho</li>
+                            <li>Precisa delegar mais</li>
+                        </ul>
+                        <p>Desafio: Desenvolver presença e empatia.</p>
+                    </div>
+                </div>
+                
+                <div class="scale-item" id="scale-recomecar" onclick="toggleScale(this)">
+                    <div class="scale-header">
+                        <div class="scale-header-left">
+                            <span class="scale-range">0 - 39</span>
+                            <span class="scale-name">🔄 HORA DE RECOMEÇAR</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="scale-details">
+                        <ul>
+                            <li>Cansado</li>
+                            <li>Centralizando muito o trabalho</li>
+                            <li>Desconectado das pessoas</li>
+                        </ul>
+                        <p>“A liderança cristã nasce primeiro no coração.”</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-quote">
+                <i class="fa-solid fa-quote-left"></i>
+                “Na PASCOM, o melhor líder não é o que aparece mais… é o que mais faz os outros florescerem.”
+            </div>
+
+            <div class="reflection-box">
+                <h3><i class="fa-solid fa-puzzle-piece"></i> Dinâmica Final: Reflexão Pessoal</h3>
+                <p>Depois de ver seu resultado, tire um momento para refletir e se questionar:</p>
+                <div class="reflection-list">
+                    <div class="reflection-item">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Qual é a <strong>UMA qualidade de liderança</strong> que você já possui?</span>
+                    </div>
+                    <div class="reflection-item">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span>Qual é a <strong>UMA atitude concreta</strong> que você deseja melhorar?</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-outline" onclick="location.reload()">
+                    <i class="fa-solid fa-rotate-right"></i> Refazer o Quiz
+                </button>
+                <button class="btn-outline" onclick="showHistory()">
+                    <i class="fa-solid fa-chart-line"></i> Ver Histórico
+                </button>
+            </div>
+        </div>
+
+        <!-- HISTORY SCREEN -->
+        <div id="history-screen" class="card hidden">
+            <div class="result-header">
+                <div class="score-circle" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-chart-line" style="font-size: 2rem;"></i>
+                </div>
+                <h2 class="result-title">Seu Histórico</h2>
+                <div class="result-subtitle">Evolução das suas pontuações ao longo do tempo</div>
+            </div>
+            
+            <div style="position: relative; height: 300px; width: 100%; margin-bottom: 2rem;">
+                <canvas id="historyChart"></canvas>
+            </div>
+
+            <div style="text-align: center; margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-outline" onclick="clearHistory()" style="color: #e74c3c; border-color: #f5b7b1;">
+                    <i class="fa-solid fa-trash"></i> Limpar Histórico
+                </button>
+                <button class="btn" onclick="location.reload()">
+                    <i class="fa-solid fa-home"></i> Voltar ao Início
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = [
+            // Seção 1
+            { section: "PRESENÇA E ESCUTA", text: "Eu escuto as pessoas até o fim antes de responder." },
+            { section: "PRESENÇA E ESCUTA", text: "As pessoas se sentem acolhidas quando conversam comigo." },
+            { section: "PRESENÇA E ESCUTA", text: "Presto mais atenção nas pessoas do que apenas nas tarefas." },
+            { section: "PRESENÇA E ESCUTA", text: "Consigo perceber quando alguém está desanimado mesmo sem falar." },
+            { section: "PRESENÇA E ESCUTA", text: "Na PASCOM, procuro comunicar proximidade antes de informação." },
+            // Seção 2
+            { section: "MOTIVAÇÃO E INSPIRAÇÃO", text: "Eu incentivo as pessoas quando elas desanimam." },
+            { section: "MOTIVAÇÃO E INSPIRAÇÃO", text: "Reconheço e valorizo pequenas atitudes da equipe." },
+            { section: "MOTIVAÇÃO E INSPIRAÇÃO", text: "As pessoas sentem vontade de participar quando estou presente." },
+            { section: "MOTIVAÇÃO E INSPIRAÇÃO", text: "Procuro inspirar mais pelo exemplo do que pelo discurso." },
+            { section: "MOTIVAÇÃO E INSPIRAÇÃO", text: "Transmito esperança mesmo diante das dificuldades pastorais." },
+            // Seção 3
+            { section: "PARTICIPAÇÃO E SINODALIDADE", text: "Eu gosto de ouvir opiniões diferentes das minhas." },
+            { section: "PARTICIPAÇÃO E SINODALIDADE", text: "Evito centralizar tudo em mim." },
+            { section: "PARTICIPAÇÃO E SINODALIDADE", text: "Dou espaço para outras pessoas servirem e crescerem." },
+            { section: "PARTICIPAÇÃO E SINODALIDADE", text: "Consigo trabalhar bem em equipe." },
+            { section: "PARTICIPAÇÃO E SINODALIDADE", text: "Promovo unidade entre pessoas e pastorais." },
+            // Seção 4
+            { section: "LÍDER COMO PONTE", text: "Ajudo pessoas e grupos a se conectarem." },
+            { section: "LÍDER COMO PONTE", text: "Procuro resolver conflitos com diálogo." },
+            { section: "LÍDER COMO PONTE", text: "Tenho facilidade para aproximar pessoas diferentes." },
+            { section: "LÍDER COMO PONTE", text: "Na comunicação, penso no impacto humano e não apenas técnico." },
+            { section: "LÍDER COMO PONTE", text: "Sinto que minha missão é construir comunhão." }
+        ];
+
+        let currentQuestion = 0;
+        let answers = new Array(questions.length).fill(null);
+        let selectedValue = null;
+
+        // DOM Elements
+        const introScreen = document.getElementById('intro-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const historyScreen = document.getElementById('history-screen');
+        
+        const questionText = document.getElementById('question-text');
+        const sectionBadge = document.getElementById('section-badge');
+        const questionCounter = document.getElementById('question-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const optionBtns = document.querySelectorAll('.option-btn');
+        const questionContainer = document.getElementById('question-container');
+
+        function startQuiz() {
+            introScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            // Reset animations
+            questionContainer.classList.remove('fade-in');
+            void questionContainer.offsetWidth; // Trigger reflow
+            questionContainer.classList.add('fade-in');
+
+            const q = questions[currentQuestion];
+            questionText.textContent = q.text;
+            sectionBadge.textContent = q.section;
+            questionCounter.textContent = `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+            
+            // Update progress
+            const progress = ((currentQuestion) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Reset selected state
+            optionBtns.forEach(btn => btn.classList.remove('selected'));
+            selectedValue = answers[currentQuestion];
+            
+            if (selectedValue !== null) {
+                optionBtns[selectedValue - 1].classList.add('selected');
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+
+            // Show/hide prev button
+            prevBtn.style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            
+            // Update next button text and style
+            if (currentQuestion === questions.length - 1 && selectedValue !== null) {
+                nextBtn.innerHTML = 'Ver Resultado <i class="fa-solid fa-check"></i>';
+                nextBtn.style.background = '#4CAF50';
+            } else {
+                nextBtn.innerHTML = 'Próxima <i class="fa-solid fa-arrow-right"></i>';
+                nextBtn.style.background = '';
+            }
+        }
+
+        function selectOption(value, element) {
+            selectedValue = value;
+            answers[currentQuestion] = value;
+            
+            // Visual update
+            optionBtns.forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            // Enable next button
+            nextBtn.disabled = false;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.innerHTML = 'Ver Resultado <i class="fa-solid fa-check"></i>';
+                nextBtn.style.background = '#4CAF50';
+            }
+            
+            // Auto advance after small delay (optional for better UX)
+            setTimeout(() => {
+                if(currentQuestion < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 500);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function toggleScale(element) {
+            // Uncomment the lines below if you want only one item open at a time
+            // document.querySelectorAll('.scale-item').forEach(el => {
+            //    if(el !== element) el.classList.remove('expanded');
+            // });
+            element.classList.toggle('expanded');
+        }
+
+        function showResult() {
+            // Calculate total score
+            const totalScore = answers.reduce((sum, val) => sum + val, 0);
+            
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            resultScreen.classList.add('fade-in');
+            
+            // Ensure progress bar reaches 100%
+            progressBar.style.width = '100%';
+            
+            // Animate score counter
+            animateValue("score-points", 0, totalScore, 1000);
+            
+            // Determine Result Category
+            const titleEl = document.getElementById('result-title');
+            const subtitleEl = document.getElementById('result-subtitle');
+            const detailsHeaderEl = document.querySelector('#result-details h3');
+            const traitsEl = document.getElementById('result-traits');
+            
+            let title, subtitle, header, traitsHtml = '';
+            
+            // Remove active classes
+            document.querySelectorAll('.scale-item').forEach(el => el.classList.remove('active'));
+            
+            if (totalScore >= 80) {
+                document.getElementById('scale-inspirador').classList.add('active');
+                title = "🌟 LÍDER SINODAL INSPIRADOR";
+                subtitle = "“Você lidera gerando comunhão.”";
+                header = "Você demonstra:";
+                traitsHtml = `
+                    <li>Empatia</li>
+                    <li>Espírito missionário</li>
+                    <li>Capacidade de unir pessoas</li>
+                    <li>Liderança servidora</li>
+                `;
+            } else if (totalScore >= 60) {
+                document.getElementById('scale-desenvolvimento').classList.add('active');
+                title = "🌱 LÍDER EM DESENVOLVIMENTO";
+                subtitle = "“Seu potencial cresce quando você aprende a caminhar mais com os outros.”";
+                header = "Você possui muitas qualidades, mas pode crescer em:";
+                traitsHtml = `
+                    <li>Escuta</li>
+                    <li>Partilha</li>
+                    <li>Participação</li>
+                `;
+            } else if (totalScore >= 40) {
+                document.getElementById('scale-operacional').classList.add('active');
+                title = "⚠️ LÍDER MAIS OPERACIONAL QUE RELACIONAL";
+                subtitle = "Desafio: Desenvolver presença e empatia.";
+                header = "Você provavelmente:";
+                traitsHtml = `
+                    <li>Executa muito, mas escuta pouco</li>
+                    <li>Faz bastante sozinho</li>
+                    <li class="challenge">Precisa delegar mais</li>
+                `;
+            } else {
+                document.getElementById('scale-recomecar').classList.add('active');
+                title = "🔄 HORA DE RECOMEÇAR";
+                subtitle = "“A liderança cristã nasce primeiro no coração.”";
+                header = "Talvez você esteja:";
+                traitsHtml = `
+                    <li>Cansado</li>
+                    <li>Centralizando muito o trabalho</li>
+                    <li>Desconectado das pessoas</li>
+                `;
+            }
+            
+            titleEl.textContent = title;
+            subtitleEl.textContent = subtitle;
+            detailsHeaderEl.textContent = header;
+            traitsEl.innerHTML = traitsHtml;
+            
+            // Save to localStorage
+            const resultEntry = {
+                date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                score: totalScore
+            };
+            let history = JSON.parse(localStorage.getItem('pascom_quiz_history') || '[]');
+            history.push(resultEntry);
+            localStorage.setItem('pascom_quiz_history', JSON.stringify(history));
+        }
+        
+        // Counter animation function
+        function animateValue(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Easing out function
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                obj.innerHTML = Math.floor(easeOut * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        let chartInstance = null;
+        
+        function showHistory() {
+            introScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            historyScreen.classList.remove('hidden');
+            historyScreen.classList.add('fade-in');
+            
+            let history = JSON.parse(localStorage.getItem('pascom_quiz_history') || '[]');
+            
+            const ctx = document.getElementById('historyChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            const labels = history.length > 0 ? history.map(item => item.date) : ['Nenhum teste ainda'];
+            const data = history.length > 0 ? history.map(item => item.score) : [0];
+            
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Sua Pontuação',
+                        data: data,
+                        borderColor: '#008ac4',
+                        backgroundColor: 'rgba(0, 138, 196, 0.2)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#008ac4',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { font: { family: "'Outfit', sans-serif" } }
+                        },
+                        x: {
+                            ticks: { font: { family: "'Outfit', sans-serif" } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { font: { family: "'Outfit', sans-serif" } }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function clearHistory() {
+            if(confirm("Tem certeza que deseja apagar todo o seu histórico de resultados?")) {
+                localStorage.removeItem('pascom_quiz_history');
+                showHistory(); // Refresh chart
+            }
+        }
+    </script>
+</body>
+</html>
